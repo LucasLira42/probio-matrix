@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🧬 ProbioMatrix — TypeScript / Node.js</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>🧬 ProbioMatrix <span class="badge">TS + Node.js</span></h1>
+        <p class="subtitle">
+          BacDive · Probio-Ichnos · Amazon Reviews 2023 · Sensory Modeling · Gemini AI
+        </p>
+      </div>
+      <div id="api-status" class="status-pill">Checking API...</div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <aside class="sidebar card">
+      <h2>👤 Consumer Profile</h2>
+
+      <label class="field-label">🍽️ Preferred Foods & Desserts (comma-separated)</label>
+      <input
+        id="preferred-foods"
+        type="text"
+        value="Flan Simbiótico, Sobremesa Láctea em Camadas, Iogurte"
+      />
+
+      <div class="checks">
+        <label><input id="has-aplv" type="checkbox" /> 🥛🚫 APLV (Milk protein allergy)</label>
+        <label><input id="is-immuno" type="checkbox" /> ⚕️ Immunocompromised</label>
+        <label><input id="prefer-plant" type="checkbox" /> 🌱 Plant-based only (NotCo concept)</label>
+        <label><input id="fermented-habit" type="checkbox" /> 🥣 Frequent fermented consumer</label>
+      </div>
+
+      <label class="field-label">🚫 Dietary Restrictions</label>
+      <div class="chips" id="restriction-chips">
+        <label><input type="checkbox" value="lactose_free" /> Lactose-free</label>
+        <label><input type="checkbox" value="vegan" /> Vegan</label>
+        <label><input type="checkbox" value="gluten_free" /> Gluten-free</label>
+        <label><input type="checkbox" value="sugar_free" /> Sugar-free</label>
+      </div>
+
+      <label class="field-label">👅 Sensory Preferences (0–10)</label>
+      <div class="slider-row">
+        <span>Sweetness: <strong id="sweet-val">6.5</strong></span>
+        <input id="sweetness" type="range" min="0" max="10" step="0.5" value="6.5" />
+      </div>
+      <div class="slider-row">
+        <span>Acidity tolerance: <strong id="acid-val">4.5</strong></span>
+        <input id="acidity" type="range" min="0" max="10" step="0.5" value="4.5" />
+      </div>
+
+      <label class="field-label">🥄 Preferred Texture</label>
+      <select id="texture">
+        <option value="any">Any texture</option>
+        <option value="creamy">Creamy / Ganache</option>
+        <option value="aerated">Aerated / Mousse</option>
+        <option value="firm">Firm / Flan</option>
+        <option value="layered">Layered (Fruit + Crunch)</option>
+        <option value="fluid">Fluid / Beverage</option>
+      </select>
+
+      <label class="field-label">🎯 Health Goal</label>
+      <select id="health-goal">
+        <option value="digestive_health">Digestive Health</option>
+        <option value="immune_support">Immune Support</option>
+        <option value="mental_health">Mental Health (Gut-Brain)</option>
+        <option value="satiety_protein">Satiety & Protein</option>
+        <option value="glycemic_control">Glycemic Control</option>
+        <option value="cholesterol_reduction">Cholesterol Reduction</option>
+        <option value="allergy_reduction">Allergy Reduction</option>
+        <option value="general_wellness">General Wellness</option>
+      </select>
+
+      <button id="btn-recommend" class="btn-primary">🧬 Generate Recommendations</button>
+    </aside>
+
+    <section class="content">
+      <nav class="tabs">
+        <button class="tab active" data-tab="tab-rec">🎯 Recommendations</button>
+        <button class="tab" data-tab="tab-insights">💬 Consumer Insights</button>
+        <button class="tab" data-tab="tab-strains">🔍 Search Strains</button>
+        <button class="tab" data-tab="tab-matrices">📋 Food Matrices</button>
+      </nav>
+
+      <div id="tab-rec" class="tab-panel active">
+        <div id="rec-output" class="card empty-state">
+          Configure your profile on the left and click <strong>Generate Recommendations</strong>.
+        </div>
+      </div>
+
+      <div id="tab-insights" class="tab-panel">
+        <div class="card">
+          <div class="inline-form">
+            <input id="insights-query" type="text" value="probiotic yogurt" placeholder="Search Amazon Reviews 2023..." />
+            <button id="btn-insights" class="btn-secondary">Fetch Insights</button>
+          </div>
+          <div id="insights-output" class="mt"></div>
+        </div>
+      </div>
+
+      <div id="tab-strains" class="tab-panel">
+        <div class="card">
+          <div class="inline-form">
+            <input id="strain-query" type="text" placeholder="Search genus, species or benefit (e.g. Lactobacillus)..." />
+            <button id="btn-strains" class="btn-secondary">Search</button>
+          </div>
+          <div id="strains-output" class="mt"></div>
+        </div>
+      </div>
+
+      <div id="tab-matrices" class="tab-panel">
+        <div class="card">
+          <div class="inline-form">
+            <select id="matrix-cat">
+              <option value="">All categories</option>
+              <option value="dairy_dessert">Dairy Desserts</option>
+              <option value="dairy">Dairy</option>
+              <option value="plant_based">Plant-Based</option>
+              <option value="fermented">Fermented</option>
+              <option value="beverage">Beverage</option>
+            </select>
+            <button id="btn-matrices" class="btn-secondary">Load Matrices</button>
+          </div>
+          <div id="matrices-output" class="mt"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

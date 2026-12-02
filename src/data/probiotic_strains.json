@@ -81,7 +81,7 @@
     ],
     "safety_status": "QPS",
     "recommended_dose_cfu": "1e9",
-    "food_applications": ["yogurt", "kefir", "cheese", "milk", "ice_cream"],
+    "food_applications": ["yogurt", "kefir", "cheese", "milk", "ice_cream", "flan"],
     "survival_in_gi_tract": "Boa sobrevivência — tolerância moderada a ácido e bile",
     "clinical_evidence_level": "strong",
     "sources": ["bacdive", "literature"],
